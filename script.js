@@ -1,3 +1,4 @@
+
 // 1. Gestione stile Navbar allo scorrimento della pagina
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
@@ -22,7 +23,7 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const currentId = entry.target.getAttribute('id');
-            
+
             navLinks.forEach(link => {
                 link.classList.remove('active');
                 if (link.getAttribute('href') === `#${currentId}`) {
@@ -48,7 +49,7 @@ async function populateCarousel() {
 
         const response = await fetch(url, {
             headers: {
-            'Accept': 'application/vnd.github.v3+json'
+                'Accept': 'application/vnd.github.v3+json'
             }
         });
 
@@ -67,7 +68,7 @@ async function populateCarousel() {
         repos.forEach(repo => {
             // Gestisce il caso in cui un repository non abbia una descrizione su GitHub
             const description = repo.description ? repo.description : 'Nessuna descrizione disponibile per questo progetto.';
-            
+
             // Usa lo <span> vuoto che avevi nell'HTML per mostrare il linguaggio di programmazione principale
             const language = repo.language ? `<h4>${repo.language}</h4>` : '<h4>N/A</h4>';
 
@@ -81,15 +82,15 @@ async function populateCarousel() {
                 <button class="slide-button" onclick="window.open('${repo.html_url}', '_blank')">View Project</button>
             </div>
             `;
-            
+
             // Aggiunge la slide al contenitore
             track.innerHTML += slideHTML;
         });
 
-    } 
+    }
     catch (error) {
         console.error('Errore durante il caricamento dei progetti:', error);
-        
+
         // In caso di errore (es. limite API raggiunto), puoi mostrare un messaggio di fallback
         track.innerHTML = '<p style="text-align:center; padding: 20px;">Impossibile caricare i progetti in questo momento.</p>';
     }
@@ -126,7 +127,7 @@ function updateCarousel() {
 
     // Aggiungi un controllo di sicurezza nel caso non ci siano slide
     const slideWidth = slides[0] ? slides[0].getBoundingClientRect().width : 0;
-    const gap = 20; 
+    const gap = 20;
     const moveAmount = (slideWidth + gap) * currentIndex;
 
     track.style.transform = `translateX(-${moveAmount}px)`;
@@ -174,14 +175,41 @@ if (burger && nav) {
     });
 }
 
-// 6. Gestione Invio Modulo Contatti
+//6. Logica per l'invio del form di contatto tramite EmailJS
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', (event) => {
-        event.preventDefault(); // Evita il ricaricamento della pagina
-        
-        // Qui un domani potrai inserire il codice per inviare davvero l'email (es. EmailJS o una tua API)
-        alert('Messaggio inviato con successo!');
-        contactForm.reset(); // Svuota i campi dopo l'invio
+        event.preventDefault();
+        sendEmail(new FormData(contactForm));
     });
+}
+
+async function sendEmail(contactForm) {
+    const params = {
+        service_id: 'service_n76y86b',
+        template_id: 'template_gqy7k5t',
+        user_id: 'HvO4RY8Q9P3ANxyQK',
+        template_params: {
+            name: contactForm.get('name'),
+            email: contactForm.get('email'),
+            message: contactForm.get('message')
+        }
+    };
+    
+    try {
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(params)
+        });
+
+        if (!response.ok) {
+            throw response.status;
+        }
+        alert('Messaggio inviato con successo! Ti risponderò al più presto.');
+        console.log('Email sent successfully');
+    } catch (error) {
+        alert('Si è verificato un errore durante l\'invio del messaggio. Per favore, riprova più tardi.');
+        console.error('Error sending email:', error);
+    }
 }
