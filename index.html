@@ -1,226 +1,384 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simone Piva - Portfolio</title>
+    <title>Simone Piva - Junior Developer Portfolio</title>
+    <meta name="description" content="Simone Piva, Junior Developer and Computer Engineering student at the University of Bergamo. Skills, education, projects and contacts.">
+    <meta name="author" content="Simone Piva">
+    <meta name="theme-color" content="#1a2533">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Simone Piva - Junior Developer">
+    <meta property="og:description" content="Junior Developer and Computer Engineering student. Web, databases, Python, C++, Java.">
+    <meta property="og:image" content="media/pictures/profile.webp">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f95959'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+
+    <!-- Abilita animazioni e preloader solo se JavaScript è attivo; se lo script non parte, la pagina si mostra comunque -->
+    <script>
+        document.documentElement.classList.add('js');
+        setTimeout(function () {
+            if (!window.__siteReady) document.documentElement.classList.add('is-loaded', 'no-anim');
+        }, 4000);
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Animazione di caricamento -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-logo">SP</div>
+        <div class="preloader-bar"><span></span></div>
+    </div>
 
-    <nav id="navbar">
-        <a href="#home" class="logo">
-            <div class="logo-img">SP</div>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Barra di avanzamento dello scroll -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="#home" class="logo" aria-label="Simone Piva, back to top">
+            <div class="logo-img" aria-hidden="true">SP</div>
             <div class="logo-text">
                 <h2>Simone Piva</h2>
                 <p>JUNIOR DEVELOPER</p>
             </div>
         </a>
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
             <a href="#home" class="nav-link active">Home</a>
             <a href="#about" class="nav-link">About me</a>
-            <a href="#istruction" class="nav-link">Formation</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#projects" class="nav-link">Projects</a>
             <a href="#contact" class="nav-link">Contacts</a>
         </div>
-        <div class="burger" id="burger" aria-label="Menu di navigazione">
-            <div class="line1"></div>
-            <div class="line2"></div>
-            <div class="line3"></div>
-        </div>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+            <span class="line1"></span>
+            <span class="line2"></span>
+            <span class="line3"></span>
+        </button>
     </nav>
 
-    <section id="home">
-        <div class="hero-header">
-            <h1>Simone Piva <span>|</span> Junior Developer</h1>
-            <p>HTML, CSS, JavaScript, MySQL, Python, C++, C#, Java...</p>
-        </div>
+    <main id="main">
+        <!-- ============ HERO ============ -->
+        <section id="home">
+            <span class="hero-orb hero-orb-red" aria-hidden="true"></span>
+            <span class="hero-orb hero-orb-blue" aria-hidden="true"></span>
 
-        <div class="hero-content">
-            <div class="hero-image">
-                <img src="media/pictures/profile.webp" alt="Simone Piva" onerror="this.style.display='none';">
+            <div class="hero-header">
+                <h1 data-reveal="up">Simone Piva <span>|</span> Junior Developer</h1>
+                <p data-reveal="up" style="--d:150ms">HTML, CSS, JavaScript, MySQL, Python, C++, C#, Java...</p>
             </div>
 
-            <div class="hero-card">
-                <div class="hero-card-content">
-                    <h2>Who am i?</h2>
-                    <span></span>
-                    <p>Data-driven Junior Developer and content creator. I thrive at the crossroads of environmental statistics and relational database architecture, combining analytical rigor with a creative mindset to build impactful solutions.</p>
-                    <p>I develop frontend and backend solutions,exploring new technologies to create solid programs</p>
+            <div class="hero-content">
+                <div class="hero-visual" data-reveal="left" style="--d:250ms">
+                    <span class="hero-visual-glow" aria-hidden="true"></span>
+                    <span class="hero-visual-ring" aria-hidden="true"></span>
+                    <div class="hero-photo">
+                        <img src="media/pictures/profile.webp" alt="Portrait of Simone Piva" fetchpriority="high" onerror="this.style.display='none';">
+                    </div>
+                    <span class="hero-badge"><span class="pulse-dot" aria-hidden="true"></span>Computer Engineering @ UniBG</span>
                 </div>
-                <div class="hero-card-footer">
-                    <span>Wanna know more about me?</span>
-                    <a href="#about"><button>Show Me</button></a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <span class="section-title-line"></span>
-
-        <div class="about-grid">
-            <div id="skills" class="about-box">
-                <h3><img src="media/icons/computer.svg" alt="Computer icon"><span>|</span>Skills & Competences</h3>
-                <p>Competenze trasversali nello sviluppo software, dalla programmazione object-oriented in Java, C++ e C# alla creazione di interfacce web responsive con HTML, CSS e JavaScript. Gestione di basi di dati relazionali con MySQL e scripting in Python.</p>
-                <div>
-                    <img src="media/icons/html-5.svg" alt="HTML5">
-                    <img src="media/icons/python.svg" alt="Python">
-                    <img src="media/icons/java.svg" alt="Java">
-                    <img src="media/icons/cpp.svg" alt="C++">
-                </div>
-            </div>
-            <div id="passions" class="about-box">
-                <h3><img src="media/icons/joystick.svg" alt="Joystick icon"><span>|</span>Passions & Hobbies</h3>
-                <p>Appassionato di tecnologia, gaming, cinematografia e buona musica. Credo fermamente che coltivare hobby creativi arricchisca il problem-solving e l'attenzione al dettaglio, utili nello sviluppo di software precisi e affidabili.</p>
-                <div>
-                    <img src="media/icons/film.svg" alt="Film">
-                    <img src="media/icons/music.svg" alt="Music">
-                    <img src="media/icons/plank.svg" alt="Fitness">
-                    <img src="media/icons/knife.svg" alt="Cooking">
-                </div>
-            </div>
-        </div>
-        <div class="about-footer">
-            <span></span>
-            <p>Being a good developer isn't just about coding... to create something of value you need to undestand it first, evreything you do everyday down to the little things is a step closer to yourself in the future. so enjoy even the little things ;)</p>
-        </div>
-    </section>
-
-    <section id="istruction">
-        <h2 class="section-title">Academic Journey</h2>
-        <span class="section-title-line"></span>
-        <div class="school-periods">
-            <div class="period">
-                <div class="timeline">
-                    <span class="timeline-dot">2019</span>
-                    <span class="timeline-line"></span>
-                    <span class="timeline-dot">2024</span>
-                </div>
-                <img src="media/pictures/itisMarconi.png" alt="School picture">
-                <div class="period-info">
-                    <h3>IT Technician Diploma</h3>
-                    <h4>ITI Guglielmo Marconi</h4>
-                    <span></span>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis exercitationem vel atque a hic eos est sit natus, eligendi, repellat quod at accusamus, reprehenderit delectus asperiores tempore culpa autem explicabo iste. Similique commodi ullam recusandae nihil ex ipsa voluptatum accusantium suscipit culpa veritatis, saepe sequi voluptatibus temporibus aperiam inventore repellat eos unde. Temporibus repellat quam quae aperiam minima beatae molestiae!</p>
-                </div>
-            </div>
-            <div class="period">
-                <div class="period-info">
-                    <h3>Computer Engineering (ongoing)</h3>
-                    <h4>Università degli Studi di Bergamo</h4>
-                    <span></span>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis exercitationem vel atque a hic eos est sit natus, eligendi, repellat quod at accusamus, reprehenderit delectus asperiores tempore culpa autem explicabo iste. Similique commodi ullam recusandae nihil ex ipsa voluptatum accusantium suscipit culpa veritatis, saepe sequi voluptatibus temporibus aperiam inventore repellat eos unde. Temporibus repellat quam quae aperiam minima beatae molestiae!</p>
-                </div>
-                <img src="media/pictures/UniBG.jpg" alt="School picture">
-                <div class="timeline">
-                    <span class="timeline-dot">2024</span>
-                    <span class="timeline-line"></span>
-                    <span class="timeline-dot">Today</span>
-                </div>
-            </div>
-        </div>
-        <span class="period-separator"></span>
-        <div class="extras">
-            <div id="stages">
-                <div class="extras-title">
-                    <img src="media/icons/work.svg" alt="stages icon">
-                    <h3>Stages</h3>
-                </div>
-                <ul class="extras-list">
-                    <li>Easytech</li>
-                    <li>DDX</li>
-                </ul>
-            </div>
-            <div id="certification">
-                <div class="extras-title">
-                    <img src="media/icons/certificate.svg" alt="Certificate icon">
-                    <h3>Certifications</h3>
-                </div>
-                <ul class="extras-list">
-                    <li>Cambridge English B2 (First)</li>
-                    <li>Hackersgen - linux base</li>
-                    <li>Hackersgen - HTML & CSS</li>
-                    <li>Hackersgen - Introduction to React Native</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="works">
-        <h2 class="section-title">Projects</h2>
-        <span class="section-title-line"></span>
-        <div class="carousel-container">
-            <button class="carousel-btn left" onclick="moveSlide(-1)" aria-label="Progetto precedente">&#10094;</button>
-
-            <div class="carousel-track" id="track">
-                <div class="slide">
-                    <h3>Project 1</h3>
-                    <p>Applicativo web interattivo sviluppato con JavaScript e CSS avanzato per la gestione e visualizzazione di dati statistici ambientali in tempo reale.</p>
-                    <span></span>
-                    <button class="slide-button">View Project</button>
-                </div>
-                <div class="slide">
-                    <h3>Project 2</h3>
-                    <p>Sistema backend relazionale strutturato in MySQL e Python per l'automazione del flusso di dati aziendali e reportistica avanzata.</p>
-                    <span></span>
-                    <button class="slide-button">View Project</button>
-                </div>
-                <div class="slide">
-                    <h3>Project 3</h3>
-                    <p>Software desktop orientato agli oggetti realizzato in C#/.NET con interfaccia utente pulita e ottimizzata per performance elevate.</p>
-                    <span></span>
-                    <button class="slide-button">View Project</button>
-                </div>
-                <div class="slide">
-                    <h3>Project 4</h3>
-                    <p>Piattaforma portfolio personale responsive con animazioni fluide, gestione del tema e sezioni dinamiche basate su componenti modulari.</p>
-                    <span></span>
-                    <button class="slide-button">View Project</button>
-                </div>
-                <div class="slide">
-                    <h3>Project 5</h3>
-                    <p>Tool di analisi dati in C++ focalizzato sull'efficienza computazionale e sull'elaborazione rapida di grandi dataset numerici.</p>
-                    <span></span>
-                    <button class="slide-button">View Project</button>
-                </div>
-                <div class="slide">
-                    <h3>Project 6</h3>
-                    <p>Progetto collaborativo full-stack incentrato sulla UX/UI e su pratiche di codice pulito, test e versionamento tramite Git.</p>
-                    <span></span>
-                    <button class="slide-button">View Project</button>
+                <div class="hero-card-wrap" data-reveal="right" style="--d:400ms">
+                    <div class="hero-card-float">
+                        <article class="hero-card" id="hero-card">
+                            <div class="hero-card-bar" aria-hidden="true">
+                                <i></i><i></i><i></i>
+                                <span>about.me</span>
+                            </div>
+                            <div class="hero-card-content">
+                                <h2>Who am I?</h2>
+                                <span class="hero-card-line" aria-hidden="true"></span>
+                                <p>Data-driven Junior Developer and content creator. I thrive at the crossroads of environmental statistics and relational database architecture, combining analytical rigor with a creative mindset to build impactful solutions.</p>
+                                <p>I develop frontend and backend solutions, exploring new technologies to build solid software.</p>
+                                <ul class="hero-chips" data-reveal-stagger="80" aria-label="Main technologies">
+                                    <li>JavaScript</li>
+                                    <li>Python</li>
+                                    <li>Java</li>
+                                    <li>C++</li>
+                                    <li>MySQL</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
 
-            <button class="carousel-btn right" onclick="moveSlide(1)" aria-label="Progetto successivo">&#10095;</button>
-        </div>
-    </section>
+            <a href="#about" class="scroll-cue" data-reveal="fade" style="--d:700ms">
+                <span>Show me</span>
+                <span class="scroll-cue-arrows" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+            </a>
+        </section>
 
-    <section id="contact">
-        <h2 class="section-title">Contacts / Socials</h2>
-        <span class="section-title-line"></span>
-        <div class="contact-container">
-            <div class="contact-infos">
-                <a href="https://github.com/P1vs" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <img src="media/icons/github.svg" alt="GitHub Icon">
-                    GitHub
+        <!-- ============ ABOUT ============ -->
+        <section id="about">
+            <header class="section-head" data-reveal="up" data-ghost="ABOUT">
+                <span class="section-eyebrow">01 &middot; Who I am</span>
+                <h2 class="section-title">About Me</h2>
+                <span class="section-title-line" aria-hidden="true"></span>
+            </header>
+
+            <div class="about-grid">
+                <div id="skills" class="about-box" data-reveal="up">
+                    <!-- Grafiche di sfondo a tema "codice", visibili al passaggio del mouse -->
+                    <div class="box-art" aria-hidden="true">
+                        <span class="art art-glyph" style="--x:70%; --y:-4%; --r:-10deg; --s:9rem; --i:0">&lt;/&gt;</span>
+                        <span class="art art-glyph" style="--x:-3%; --y:70%; --r:12deg; --s:7rem; --i:1">{ }</span>
+                        <span class="art art-code" style="--x:38%; --y:64.5%; --r:-2deg; --i:2">const dev = new Developer();</span>
+                        <span class="art art-code" style="--x:42%; --y:34.5%; --r:0deg; --i:3">SELECT name FROM skills;</span>
+                        <span class="art art-code" style="--x:54%; --y:94%; --r:-3deg; --i:4">public class Simone { }</span>
+                        <span class="art art-code" style="--x:6%; --y:93%; --r:2deg; --i:5">print("Hello, world!")</span>
+                        <span class="art art-bin" style="--x:24%; --y:3%; --r:0deg; --i:6">01010011 01010000</span>
+                    </div>
+                    <h3><img src="media/icons/computer.svg" alt=""><span aria-hidden="true">|</span>Skills &amp; Competences</h3>
+                    <p>Cross-cutting software development skills, from object-oriented programming in Java, C++ and C# to responsive web interfaces built with HTML, CSS and JavaScript. Relational database design with MySQL and scripting in Python.</p>
+                    <ul class="tile-grid tile-grid-4" data-reveal-stagger="80">
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/html-5.svg" alt=""></span>
+                            <strong>HTML5</strong>
+                            <span class="tile-text">Semantic markup</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><i class="tech-mono">CSS</i></span>
+                            <strong>CSS3</strong>
+                            <span class="tile-text">Responsive design</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><i class="tech-mono">JS</i></span>
+                            <strong>JavaScript</strong>
+                            <span class="tile-text">Interactive web</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><i class="tech-mono">SQL</i></span>
+                            <strong>MySQL</strong>
+                            <span class="tile-text">Relational databases</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/python.svg" alt=""></span>
+                            <strong>Python</strong>
+                            <span class="tile-text">Scripting &amp; data</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/java.svg" alt=""></span>
+                            <strong>Java</strong>
+                            <span class="tile-text">OOP applications</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/cpp.svg" alt=""></span>
+                            <strong>C++</strong>
+                            <span class="tile-text">Performance &amp; algorithms</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><i class="tech-mono">C#</i></span>
+                            <strong>C#</strong>
+                            <span class="tile-text">.NET applications</span>
+                        </li>
+                    </ul>
+                </div>
+                <div id="passions" class="about-box" data-reveal="up" style="--d:150ms">
+                    <!-- Grafiche di sfondo a tema "hobby", visibili al passaggio del mouse -->
+                    <div class="box-art" aria-hidden="true">
+                        <img class="art art-img" src="media/icons/joystick.svg" alt="" style="--x:74%; --y:-6%; --r:14deg; --s:170px; --i:0">
+                        <img class="art art-img" src="media/icons/film.svg" alt="" style="--x:-6%; --y:62%; --r:-12deg; --s:150px; --i:1">
+                        <img class="art art-img" src="media/icons/motors.svg" alt="" style="--x:80%; --y:68%; --r:-8deg; --s:140px; --i:2">
+                        <img class="art art-img" src="media/icons/music.svg" alt="" style="--x:36%; --y:84%; --r:10deg; --s:110px; --i:3">
+                        <span class="art art-glyph" style="--x:56%; --y:4%; --r:-14deg; --s:4.5rem; --i:4">&#9834;</span>
+                        <span class="art art-glyph" style="--x:4%; --y:30%; --r:12deg; --s:5rem; --i:5">&#9835;</span>
+                        <span class="art art-glyph" style="--x:62%; --y:40%; --r:0deg; --s:3.5rem; --i:6">&#9654;</span>
+                    </div>
+                    <h3><img src="media/icons/joystick.svg" alt=""><span aria-hidden="true">|</span>Passions &amp; Hobbies</h3>
+                    <p>Technology, gaming, motors, cinema and good music. Creative hobbies sharpen problem-solving and attention to detail, the same qualities that make software precise and reliable.</p>
+                    <ul class="tile-grid tile-grid-3" data-reveal-stagger="110">
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/joystick.svg" alt=""></span>
+                            <strong>Gaming</strong>
+                            <span class="tile-text">New worlds, new challenges</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/motors.svg" alt=""></span>
+                            <strong>Motors</strong>
+                            <span class="tile-text">Engines, speed and mechanics</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/film.svg" alt=""></span>
+                            <strong>Cinema</strong>
+                            <span class="tile-text">Stories, direction and photography</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/music.svg" alt=""></span>
+                            <strong>Music</strong>
+                            <span class="tile-text">Good music is always on</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/plank.svg" alt=""></span>
+                            <strong>Fitness</strong>
+                            <span class="tile-text">Discipline for body and mind</span>
+                        </li>
+                        <li class="tile">
+                            <span class="tile-icon"><img src="media/icons/knife.svg" alt=""></span>
+                            <strong>Cooking</strong>
+                            <span class="tile-text">Creativity in the kitchen</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <blockquote class="about-quote" data-reveal="zoom">
+                <p>Being a good developer isn't just about coding... to create something of value you need to understand it first. Everything you do every day, down to the little things, is a step closer to your future self. So enjoy even the little things ;)</p>
+            </blockquote>
+        </section>
+
+        <!-- ============ EDUCATION ============ -->
+        <section id="education">
+            <header class="section-head" data-reveal="up" data-ghost="JOURNEY">
+                <span class="section-eyebrow">02 &middot; Education</span>
+                <h2 class="section-title">Academic Journey</h2>
+                <span class="section-title-line" aria-hidden="true"></span>
+            </header>
+
+            <div class="timeline-v" data-observe>
+                <span class="tl-track" aria-hidden="true"></span>
+
+                <article class="tl-item tl-left">
+                    <div class="tl-node" aria-hidden="true"><span></span></div>
+                    <div class="tl-card" data-reveal="left">
+                        <div class="tl-card-img">
+                            <img src="media/pictures/itisMarconi.jpg" alt="ITI Guglielmo Marconi school building" width="781" height="521" loading="lazy">
+                        </div>
+                        <div class="tl-card-body">
+                            <h3>IT Technician Diploma</h3>
+                            <h4>ITI Guglielmo Marconi</h4>
+                            <p>Five-year technical diploma in computer science, where I built my foundations: programming in C++ and Java, relational databases and SQL, computer networks and web development, with plenty of hands-on lab work along the way.</p>
+                        </div>
+                    </div>
+                    <div class="tl-date" data-reveal="right" style="--d:200ms">
+                        <span class="tl-years">2019 <i aria-hidden="true"></i> 2024</span>
+                        <span class="tl-label">5 years &middot; Diploma</span>
+                    </div>
+                </article>
+
+                <article class="tl-item tl-right">
+                    <div class="tl-node" aria-hidden="true"><span></span></div>
+                    <div class="tl-card" data-reveal="right">
+                        <div class="tl-card-img">
+                            <img src="media/pictures/UniBG.jpg" alt="Aerial view of the University of Bergamo campus" width="573" height="382" loading="lazy">
+                        </div>
+                        <div class="tl-card-body">
+                            <h3>Computer Engineering</h3>
+                            <h4>Università degli Studi di Bergamo</h4>
+                            <p>Currently studying Computer Engineering, going deeper into the theory behind the code: mathematics, algorithms and data structures, computer architecture and software engineering.</p>
+                        </div>
+                    </div>
+                    <div class="tl-date" data-reveal="left" style="--d:200ms">
+                        <span class="tl-years">2024 <i aria-hidden="true"></i> Today</span>
+                        <span class="tl-label"><span class="pulse-dot" aria-hidden="true"></span>In progress</span>
+                    </div>
+                </article>
+
+                <div class="tl-end" data-reveal="zoom">
+                    <span class="tl-end-dot" aria-hidden="true"></span>
+                    <span>Next chapter loading...</span>
+                </div>
+            </div>
+
+            <div class="extras">
+                <div class="extras-card" id="stages" data-reveal="up">
+                    <div class="extras-title">
+                        <span class="extras-icon"><img src="media/icons/work.svg" alt=""></span>
+                        <h3>Internships</h3>
+                    </div>
+                    <ul class="extras-list" data-reveal-stagger="90">
+                        <li>Easytech</li>
+                        <li>DDX</li>
+                    </ul>
+                </div>
+                <div class="extras-card" id="certification" data-reveal="up" style="--d:150ms">
+                    <div class="extras-title">
+                        <span class="extras-icon"><img src="media/icons/certificate.svg" alt=""></span>
+                        <h3>Certifications</h3>
+                    </div>
+                    <ul class="extras-list" data-reveal-stagger="90">
+                        <li>Cambridge English B2 (First)</li>
+                        <li>Hackersgen - Linux Basics</li>
+                        <li>Hackersgen - HTML &amp; CSS</li>
+                        <li>Hackersgen - Introduction to React Native</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section id="projects">
+            <header class="section-head" data-reveal="up" data-ghost="WORKS">
+                <span class="section-eyebrow">03 &middot; What I build</span>
+                <h2 class="section-title">Projects</h2>
+                <span class="section-title-line" aria-hidden="true"></span>
+            </header>
+
+            <div class="carousel" id="carousel" data-reveal="up" aria-roledescription="carousel" aria-label="Projects">
+                <div class="carousel-viewport" id="carousel-viewport">
+                    <ul class="carousel-track" id="track">
+                        <!-- Card scheletro mostrate durante il caricamento -->
+                        <li class="project-card is-skeleton" aria-hidden="true"></li>
+                        <li class="project-card is-skeleton" aria-hidden="true"></li>
+                        <li class="project-card is-skeleton" aria-hidden="true"></li>
+                    </ul>
+                </div>
+                <div class="carousel-controls" id="carousel-controls">
+                    <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous project">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                    </button>
+                    <div class="carousel-dots" id="carousel-dots"></div>
+                    <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next project">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <a class="projects-more" href="https://github.com/P1vs" target="_blank" rel="noopener noreferrer" data-reveal="fade">
+                See everything on GitHub <span aria-hidden="true">&rarr;</span>
+            </a>
+        </section>
+
+        <!-- ============ CONTACTS ============ -->
+        <section id="contact">
+            <header class="section-head" data-reveal="up" data-ghost="CONNECT">
+                <span class="section-eyebrow">04 &middot; Let's connect</span>
+                <h2 class="section-title">Contacts / Socials</h2>
+                <span class="section-title-line" aria-hidden="true"></span>
+            </header>
+
+            <p class="contact-lead" data-reveal="up">Curious about my work or want to build something together? You can find me here.</p>
+
+            <div class="social-grid" data-reveal-stagger="150">
+                <a href="https://github.com/P1vs" target="_blank" rel="noopener noreferrer" class="social-card">
+                    <span class="social-icon"><img src="media/icons/github.svg" alt=""></span>
+                    <span class="social-text">
+                        <strong>GitHub</strong>
+                        <span>@P1vs</span>
+                    </span>
+                    <span class="social-arrow" aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <img src="media/icons/linkedin.svg" alt="Linkedin Icon">
-                    LinkedIn
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-card">
+                    <span class="social-icon"><img src="media/icons/linkedin.svg" alt=""></span>
+                    <span class="social-text">
+                        <strong>LinkedIn</strong>
+                        <span>Simone Piva</span>
+                    </span>
+                    <span class="social-arrow" aria-hidden="true">&rarr;</span>
                 </a>
             </div>
-            <form id="contact-form" class="contact-form">
-                <input name="name" type="text" placeholder="Il tuo nome" required>
-                <input name="email" placeholder="La tua email" required>
-                <textarea name="message" placeholder="Scrivi il tuo messaggio qui..." required></textarea>
-                <button type="submit">Invia Messaggio</button>
-            </form>
-        </div>
-    </section>
-    
+        </section>
+    </main>
+
     <footer id="footer">
-        <p>&copy; 2026 Simone Piva. Tutti i diritti riservati.</p>
+        <p>&copy; <span id="year">2026</span> Simone Piva. All rights reserved.</p>
         <a href="https://lordicon.com/" target="_blank" rel="noopener noreferrer">Icons by Lordicon.com</a>
     </footer>
 
